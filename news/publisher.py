@@ -12,10 +12,11 @@ class PublisherResolver:
         self._load_db_publishers()
 
     def _load_db_publishers(self):
-        """Loads Publisher database IDs from PostgreSQL if DATABASE_URL is available."""
-        db_url = os.getenv("DATABASE_URL")
+        """Loads Publisher database IDs from PostgreSQL if DATABASE_URL_NEWS or DATABASE_URL is available."""
+        db_url = os.getenv("DATABASE_URL_NEWS") or os.getenv("DATABASE_URL")
         if not db_url:
             return
+
 
         try:
             conn = psycopg2.connect(db_url)

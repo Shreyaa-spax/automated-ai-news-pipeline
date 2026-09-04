@@ -36,7 +36,10 @@ Before running the automated daily workflow, you must set up your environment se
 | `GEMINI_API_KEY` | Google Gemini API key for story summarization & enrichment | `AIzaSy...` |
 | `GROQ_API_KEY` | Groq API key for fallback LLM summarization | `gsk_...` |
 | `NEWS_API_KEY` | News API key for candidate fetching | `641c96...` |
-| `DATABASE_URL` | PostgreSQL / Neon database connection string | `postgresql://user:pass@ep-xyz.us-east-1.aws.neon.tech/ai_news?sslmode=require` |
+| `DATABASE_URL_NEWS` | Database 1: News Production PostgreSQL/Neon connection string | `postgresql://user:pass@ep-news-123456.us-east-1.aws.neon.tech/ai_news?sslmode=require` |
+| `DATABASE_URL_ANALYTICS` | Database 2: Analytics & Audit PostgreSQL/Neon connection string | `postgresql://user:pass@ep-analytics-123456.us-east-1.aws.neon.tech/ai_news_analytics?sslmode=require` |
+| `DATABASE_URL` | *(Optional Fallback)* Single PostgreSQL database connection string | `postgresql://user:pass@ep-sample-123456.us-east-1.aws.neon.tech/ai_news?sslmode=require` |
+
 
 > [!IMPORTANT]
 > Do NOT wrap connection string values or API keys in quotes when saving them in GitHub Secrets.

@@ -106,18 +106,24 @@ Set the required environment variables inside `.env`:
 GEMINI_API_KEY=your_gemini_api_key_here
 GROQ_API_KEY=your_groq_api_key_here
 NEWS_API_KEY=your_news_api_key_here
-DATABASE_URL=postgresql://user:password@ep-sample-123456.us-east-1.aws.neon.tech/ai_news?sslmode=require
+DATABASE_URL_NEWS=postgresql://user:password@ep-news-123456.us-east-1.aws.neon.tech/ai_news?sslmode=require
+DATABASE_URL_ANALYTICS=postgresql://user:password@ep-analytics-123456.us-east-1.aws.neon.tech/ai_news_analytics?sslmode=require
 LLM_PROVIDER=gemini
 ```
 
 ---
 
-## 🗄️ Database Schema & Initialization
+## 🗄️ Database Schema & Dual-DB Architecture
 
-The daily pipeline connects to PostgreSQL via `DATABASE_URL` and manages three primary tables:
-- `"Publisher"`: Publisher domains, names, and identifiers.
-- `"Topic"`: Topic tags and categories.
-- `"News"`: Primary daily validated AI news stories.
+The daily pipeline connects to two independent PostgreSQL/Neon databases:
+1. **Database 1 (News Production DB - `DATABASE_URL_NEWS`)**:
+   - `"Publisher"`: Publisher domains, names, and identifiers.
+   - `"Topic"`: Topic tags and categories.
+   - `"News"`: Primary daily validated AI news stories.
+2. **Database 2 (Analytics & Audit DB - `DATABASE_URL_ANALYTICS`)**:
+   - `"DailyPipelineRun"`: Daily run metadata, KPI counts, and crawler statistics.
+   - `"RejectedArticleAudit"`: Audit records for rejected or deduplicated candidates.
+
 
 To initialize or verify the PostgreSQL database schema non-destructively:
 

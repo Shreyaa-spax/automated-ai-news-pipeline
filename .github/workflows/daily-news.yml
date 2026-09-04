@@ -32,6 +32,8 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       NEWS_API_KEY: ${{ secrets.NEWS_API_KEY }}
+      DATABASE_URL_NEWS: ${{ secrets.DATABASE_URL_NEWS }}
+      DATABASE_URL_ANALYTICS: ${{ secrets.DATABASE_URL_ANALYTICS }}
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       PYTHONUNBUFFERED: "1"
 
@@ -52,23 +54,43 @@ jobs:
 
       - name: Run Test Suite
         run: |
-          python -m unittest discover tests
+          python -m pytest -q
 
-      - name: Verify & Initialize PostgreSQL Schema
-        if: ${{ env.DATABASE_URL != '' }}
+      - name: Validate Dual Database Secrets & Initialize Schemas
+        env:
+          DATABASE_URL_NEWS: ${{ secrets.DATABASE_URL_NEWS }}
+          DATABASE_URL_ANALYTICS: ${{ secrets.DATABASE_URL_ANALYTICS }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
+          DB1="${DATABASE_URL_NEWS:-$DATABASE_URL}"
+          DB2="${DATABASE_URL_ANALYTICS:-$DATABASE_URL}"
+
+          if [ -z "$DB1" ]; then
+            echo "::error::DATABASE_URL_NEWS (or DATABASE_URL) secret is missing! Please configure DATABASE_URL_NEWS in GitHub Secrets."
+            exit 1
+          fi
+
+          if [ -z "$DB2" ]; then
+            echo "::error::DATABASE_URL_ANALYTICS (or DATABASE_URL) secret is missing! Please configure DATABASE_URL_ANALYTICS in GitHub Secrets."
+            exit 1
+          fi
+
+          echo "Dual Database Connection Secrets validated. Initializing schemas..."
           python scripts/init_db_schema.py
 
       - name: Execute Daily AI News Ingestion Pipeline
         run: |
+          TEST_MODE="${{ inputs.test_mode || 'false' }}"
+          DRY_RUN="${{ inputs.dry_run || 'false' }}"
+
           CMD="python main.py daily"
-          if [ "${{ inputs.test_mode }}" = "true" ]; then
+          if [ "$TEST_MODE" = "true" ]; then
             CMD="$CMD --test"
           fi
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
+          if [ "$DRY_RUN" = "true" ]; then
             CMD="$CMD --dry-run"
           fi
-          echo "Executing command: $CMD"
+          echo "Executing production pipeline command: $CMD"
           $CMD
 
       - name: Upload Daily Ingestion Artifacts & Reports
@@ -82,4 +104,5 @@ jobs:
             data/daily/final/selection_audit.json
             data/daily/final/rejected_audit.json
             logs/
+          if-no-files-found: warn
           retention-days: 14

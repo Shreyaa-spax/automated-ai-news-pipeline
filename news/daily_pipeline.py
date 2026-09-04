@@ -178,48 +178,98 @@ class DailyNewsPipeline:
 
         self.logger.info(f"Pydantic Validation Complete: {pydantic_valid_cnt} valid, {pydantic_invalid_cnt} invalid.")
 
-        # 11. Database Check & Insertion (if live DB connected and not dry-run)
+        # 11. Dual Database Sync (News DB & Analytics DB)
         db_inserted = 0
         db_updated = 0
         db_skipped = 0
-        db_url = os.getenv("DATABASE_URL")
+
+        db_news_url = os.getenv("DATABASE_URL_NEWS") or os.getenv("DATABASE_URL")
+        db_analytics_url = os.getenv("DATABASE_URL_ANALYTICS") or os.getenv("DATABASE_URL")
 
         if self.is_dry_run:
-            self.logger.info("--- Stage 10: PostgreSQL Sync [SKIPPED (DRY RUN)] ---")
-        elif db_url and not self.is_test_mode:
-            self.logger.info("--- Stage 10: PostgreSQL Database Sync ---")
-            try:
-                import psycopg2
-                conn = psycopg2.connect(db_url)
-                cursor = conn.cursor()
-                
-                # Check & insert validated stories
-                for story in selected_stories:
-                    cursor.execute('SELECT id FROM "News" WHERE id = %s OR "articleUrl" = %s;', (story["id"], story["articleUrl"]))
-                    existing = cursor.fetchone()
-                    if existing:
-                        db_skipped += 1
-                    else:
-                        cursor.execute('''
-                            INSERT INTO "News" (
-                                id, slug, title, dek, "aiSummary", "articleUrl", "publisherId",
-                                category, "filterTags", topics, "publishedAt", upvotes, downvotes, "createdAt", "updatedAt"
-                            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
-                        ''', (
-                            story["id"], story["slug"], story["title"], story["dek"], story["aiSummary"],
-                            story["articleUrl"], story["publisherId"] or None, story["category"],
-                            story["filterTags"], story["topics"], story["publishedAt"],
-                            story["upvotes"], story["downvotes"], story["createdAt"], story["updatedAt"]
-                        ))
-                        db_inserted += 1
+            self.logger.info("--- Stage 10: Dual PostgreSQL Database Sync [SKIPPED (DRY RUN)] ---")
+        else:
+            # 10A. Sync Database 1: News Database
+            if db_news_url:
+                self.logger.info("--- Stage 10A: Database 1 (News DB) Sync ---")
+                try:
+                    import psycopg2
+                    conn1 = psycopg2.connect(db_news_url)
+                    cursor1 = conn1.cursor()
 
-                conn.commit()
-                conn.close()
-                self.logger.info(f"Database Sync Complete: {db_inserted} inserted, {db_skipped} skipped.")
-            except Exception as e:
-                err_msg = f"Database sync failed: {e}"
-                self.logger.error(err_msg)
-                errors.append(err_msg)
+                    for story in selected_stories:
+                        cursor1.execute('SELECT id FROM "News" WHERE id = %s OR "articleUrl" = %s;', (story["id"], story["articleUrl"]))
+                        existing = cursor1.fetchone()
+                        if existing:
+                            db_skipped += 1
+                        else:
+                            cursor1.execute('''
+                                INSERT INTO "News" (
+                                    id, slug, title, dek, "aiSummary", "articleUrl", "publisherId",
+                                    category, "filterTags", topics, "publishedAt", upvotes, downvotes, "createdAt", "updatedAt"
+                                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
+                            ''', (
+                                story["id"], story["slug"], story["title"], story["dek"], story["aiSummary"],
+                                story["articleUrl"], story["publisherId"] or None, story["category"],
+                                story["filterTags"], story["topics"], story["publishedAt"],
+                                story["upvotes"], story["downvotes"], story["createdAt"], story["updatedAt"]
+                            ))
+                            db_inserted += 1
+
+                    conn1.commit()
+                    conn1.close()
+                    self.logger.info(f"Database 1 (News DB) Sync Complete: {db_inserted} inserted, {db_skipped} skipped.")
+                except Exception as e:
+                    err_msg = f"Database 1 (News DB) Sync Failed: {e}"
+                    self.logger.error(err_msg)
+                    errors.append(err_msg)
+
+            # 10B. Sync Database 2: Analytics Database
+            if db_analytics_url:
+                self.logger.info("--- Stage 10B: Database 2 (Analytics DB) Sync ---")
+                try:
+                    import psycopg2
+                    import uuid
+                    conn2 = psycopg2.connect(db_analytics_url)
+                    cursor2 = conn2.cursor()
+
+                    run_id = f"run_{run_start.strftime('%Y%m%d_%H%M%S')}_{str(uuid.uuid4())[:8]}"
+
+                    cursor2.execute('''
+                        INSERT INTO "DailyPipelineRun" (
+                            id, "runTimestamp", "lookbackHours", "sourcesConfigured", "sourcesSuccessful",
+                            "sourcesFailed", "articlesDiscovered", "articlesExtracted", "validArticles",
+                            "articlesRejected", "articlesDeduplicated", "eventClustersCount", "selectedStoryCount",
+                            "pydanticValid", "pydanticInvalid", "dbInsertedNews", "dbSkippedNews", errors
+                        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
+                    ''', (
+                        run_id, start_time_str, self.lookback_hours, len(sources),
+                        crawl_stats.get("sources_successful", 0), crawl_stats.get("sources_failed", 0),
+                        len(raw_candidates), len(extracted_candidates), len(valid_articles),
+                        len(rejected_articles), len(duplicate_articles), len(event_clusters),
+                        len(selected_stories), pydantic_valid_cnt, pydantic_invalid_cnt,
+                        db_inserted, db_skipped, errors
+                    ))
+
+                    for art in rejected_articles:
+                        audit_id = f"audit_{str(uuid.uuid4())[:12]}"
+                        cursor2.execute('''
+                            INSERT INTO "RejectedArticleAudit" (id, "runTimestamp", title, source, "rejectionReason")
+                            VALUES (%s, %s, %s, %s, %s);
+                        ''', (
+                            audit_id, start_time_str, str(art.get("title", ""))[:255],
+                            str(art.get("source_name", "Unknown")),
+                            str(art.get("rejection_reason") or "Quality Check Failed")
+                        ))
+
+                    conn2.commit()
+                    conn2.close()
+                    self.logger.info("Database 2 (Analytics DB) Sync Complete.")
+                except Exception as e:
+                    err_msg = f"Database 2 (Analytics DB) Sync Failed: {e}"
+                    self.logger.error(err_msg)
+                    errors.append(err_msg)
+
 
 
         # 11. Save Final Daily Outputs & Audits
