@@ -1,0 +1,69 @@
+source_name,base_url,category,language,credibility_score,rss_url,api_url,sitemap_url,crawl_method,enabled
+OpenAI Newsroom,https://openai.com,company_newsroom,en,100,https://openai.com/news/rss.xml,,,rss,True
+Google AI Blog,https://blog.google,company_newsroom,en,100,https://blog.google/technology/ai/rss/,,,rss,True
+Google DeepMind,https://deepmind.google,company_newsroom,en,100,https://deepmind.google/blog/rss.xml,,,rss,True
+Microsoft AI Blog,https://blogs.microsoft.com,company_newsroom,en,95,https://blogs.microsoft.com/ai/feed/,,,rss,True
+Microsoft Research,https://www.microsoft.com,company_newsroom,en,95,https://www.microsoft.com/en-us/research/feed/,,,rss,True
+Meta AI Blog,https://ai.meta.com,company_newsroom,en,95,https://ai.meta.com/blog/rss/,,,rss,True
+NVIDIA Blog,https://blogs.nvidia.com,company_newsroom,en,95,https://blogs.nvidia.com/feed/,,,rss,True
+Anthropic Newsroom,https://www.anthropic.com,company_newsroom,en,100,https://www.anthropic.com/news/rss.xml,,,rss,True
+AWS Machine Learning,https://aws.amazon.com,company_newsroom,en,90,https://aws.amazon.com/blogs/machine-learning/feed/,,,rss,True
+Hugging Face Blog,https://huggingface.co,company_newsroom,en,95,https://huggingface.co/blog/feed.xml,,,rss,True
+Mistral AI Blog,https://mistral.ai,company_newsroom,en,90,https://mistral.ai/news/index.xml,,,rss,True
+Cohere Blog,https://cohere.com,company_newsroom,en,90,https://cohere.com/blog/rss.xml,,,rss,True
+Apple Machine Learning,https://machinelearning.apple.com,company_newsroom,en,95,https://machinelearning.apple.com/rss.xml,,,rss,True
+Databricks Blog,https://www.databricks.com,company_newsroom,en,90,https://www.databricks.com/blog/feed,,,rss,True
+Salesforce AI Blog,https://www.salesforce.com,company_newsroom,en,90,https://www.salesforce.com/news/feed/,,,rss,True
+IBM Newsroom,https://newsroom.ibm.com,company_newsroom,en,90,https://newsroom.ibm.com/rss,,,rss,True
+Adobe Blog,https://blog.adobe.com,company_newsroom,en,90,https://blog.adobe.com/feed.xml,,,rss,True
+Palantir Blog,https://blog.palantir.com,company_newsroom,en,85,https://blog.palantir.com/feed,,,rss,True
+Scale AI Blog,https://scale.com,company_newsroom,en,85,https://scale.com/blog/rss.xml,,,rss,True
+Perplexity Blog,https://www.perplexity.ai,company_newsroom,en,90,https://www.perplexity.ai/hub/blog/rss.xml,,,rss,True
+Snowflake Blog,https://www.snowflake.com,company_newsroom,en,85,https://www.snowflake.com/blog/feed/,,,rss,True
+Anyscale Blog,https://www.anyscale.com,company_newsroom,en,85,https://www.anyscale.com/blog/rss.xml,,,rss,True
+Groq News,https://groq.com,company_newsroom,en,90,https://groq.com/feed/,,,rss,True
+TechCrunch AI,https://techcrunch.com,tech_media,en,95,https://techcrunch.com/category/artificial-intelligence/feed/,,,rss,True
+TechCrunch Startups,https://techcrunch.com,tech_media,en,90,https://techcrunch.com/category/startups/feed/,,,rss,True
+TechCrunch Enterprise,https://techcrunch.com,tech_media,en,90,https://techcrunch.com/category/enterprise/feed/,,,rss,True
+VentureBeat AI,https://venturebeat.com,tech_media,en,90,https://venturebeat.com/category/ai/feed/,,,rss,True
+VentureBeat Enterprise,https://venturebeat.com,tech_media,en,88,https://venturebeat.com/category/enterprise/feed/,,,rss,True
+The Verge AI,https://www.theverge.com,tech_media,en,90,https://www.theverge.com/rss/ai-artificial-intelligence/index.xml,,,rss,True
+MIT Technology Review,https://www.technologyreview.com,tech_media,en,95,https://www.technologyreview.com/topic/artificial-intelligence/feed/,,,rss,True
+Wired AI,https://www.wired.com,tech_media,en,90,https://www.wired.com/feed/category/ai/latest/rss,,,rss,True
+Ars Technica,https://arstechnica.com,tech_media,en,88,https://feeds.arstechnica.com/arstechnica/technology-lab,,,rss,True
+IEEE Spectrum AI,https://spectrum.ieee.org,tech_media,en,92,https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss,,,rss,True
+ZDNET AI,https://www.zdnet.com,tech_media,en,85,https://www.zdnet.com/topic/artificial-intelligence/rss.xml,,,rss,True
+Engadget AI,https://www.engadget.com,tech_media,en,85,https://www.engadget.com/rss.xml,,,rss,True
+TechRadar AI,https://www.techradar.com,tech_media,en,82,https://www.techradar.com/rss/news/computing,,,rss,True
+SiliconANGLE AI,https://siliconangle.com,tech_media,en,88,https://siliconangle.com/category/ai/feed/,,,rss,True
+MarkTechPost,https://www.marktechpost.com,tech_media,en,85,https://www.marktechpost.com/feed/,,,rss,True
+The Decoder,https://the-decoder.com,tech_media,en,88,https://the-decoder.com/feed/,,,rss,True
+AI Magazine,https://aimagazine.com,tech_media,en,82,https://aimagazine.com/feed.xml,,,rss,True
+Unite AI,https://www.unite.ai,tech_media,en,82,https://www.unite.ai/feed/,,,rss,True
+InfoQ AI,https://www.infoq.com,tech_media,en,88,https://feed.infoq.com/ai-ml-data-eng/,,,rss,True
+AI Business,https://aibusiness.com,tech_media,en,85,https://aibusiness.com/rss.xml,,,rss,True
+SemiAnalysis,https://semianalysis.com,tech_media,en,90,https://semianalysis.com/feed/,,,rss,True
+Synthedia,https://synthedia.substack.com,tech_media,en,85,https://synthedia.substack.com/feed/,,,rss,True
+Reuters Tech,https://www.reuters.com,business_media,en,98,https://www.reutersagency.com/feed/?best-topics=tech,,,rss,True
+Bloomberg Technology,https://www.bloomberg.com,business_media,en,98,https://feeds.bloomberg.com/technology/news.rss,,,rss,True
+Financial Times Tech,https://www.ft.com,business_media,en,98,https://www.ft.com/technology?format=rss,,,rss,True
+CNBC Tech,https://www.cnbc.com,business_media,en,92,https://www.cnbc.com/id/19854910/device/rss/rss.html,,,rss,True
+Wall Street Journal Tech,https://www.wsj.com,business_media,en,98,https://feeds.a.dj.com/rss/RSSWSJTechnology.xml,,,rss,True
+New York Times Tech,https://www.nytimes.com,business_media,en,95,https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml,,,rss,True
+Washington Post Tech,https://www.washingtonpost.com,business_media,en,95,https://feeds.washingtonpost.com/rss/business/technology,,,rss,True
+Forbes Tech,https://www.forbes.com,business_media,en,88,https://www.forbes.com/innovation/feed/,,,rss,True
+Business Insider Tech,https://www.businessinsider.com,business_media,en,88,https://www.businessinsider.com/tech/rss,,,rss,True
+Fortune Tech,https://fortune.com,business_media,en,90,https://fortune.com/feed/,,,rss,True
+MarketWatch Tech,https://www.marketwatch.com,business_media,en,88,https://feeds.content.dowjones.io/public/rss/mw_topstories,,,rss,True
+Barrons Tech,https://www.barrons.com,business_media,en,90,https://feeds.content.dowjones.io/public/rss/barrons_technology,,,rss,True
+Financial Post Tech,https://financialpost.com,business_media,en,85,https://financialpost.com/category/technology/feed/,,,rss,True
+The Guardian Tech,https://www.theguardian.com,business_media,en,90,https://www.theguardian.com/technology/rss,,,rss,True
+BBC Tech,https://www.bbc.com,business_media,en,92,http://feeds.bbci.co.uk/news/technology/rss.xml,,,rss,True
+Stanford HAI,https://hai.stanford.edu,research_org,en,95,https://hai.stanford.edu/news/rss.xml,,,rss,True
+BAIR Blog,https://bair.berkeley.edu,research_org,en,95,https://bair.berkeley.edu/blog/feed.xml,,,rss,True
+DeepLearning AI,https://www.deeplearning.ai,research_org,en,92,https://www.deeplearning.ai/the-batch/feed/,,,rss,True
+The Gradient,https://thegradient.pub,research_org,en,88,https://thegradient.pub/rss/,,,rss,True
+Last Week in AI,https://lastweekinai.com,research_org,en,85,https://lastweekinai.com/feed/,,,rss,True
+ArXiv cs.AI,https://arxiv.org,research_org,en,85,https://rss.arxiv.org/rss/cs.AI,,,rss,True
+ArXiv cs.CL,https://arxiv.org,research_org,en,85,https://rss.arxiv.org/rss/cs.CL,,,rss,True
+ArXiv cs.CV,https://arxiv.org,research_org,en,85,https://rss.arxiv.org/rss/cs.CV,,,rss,True

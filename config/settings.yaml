@@ -1,0 +1,137 @@
+paths:
+  raw_dir: "data/raw"
+  cleaned_dir: "data/cleaned"
+  deduplicated_dir: "data/deduplicated"
+  scored_dir: "data/scored"
+  final_dir: "data/final"
+  logs_dir: "logs"
+  progress_file: "data/raw/scrape_progress.json"
+  failed_urls_file: "data/raw/failed_urls.csv"
+  report_file: "data/pipeline_report.json"
+  coverage_report_file: "data/source_coverage_report.csv"
+  health_report_file: "data/source_health_report.csv"
+  news_api_raw_file: "data/raw/news_api_articles.csv"
+  news_api_progress_file: "data/raw/news_api_progress.json"
+  all_raw_file: "data/raw/all_articles.csv"
+
+news_api:
+  enabled: true
+  api_url: "https://newsapi.org/v2/everything"
+  start_date: "2024-01-01"
+  end_date: "2026-08-24"
+  max_articles: 50000
+  requests_per_minute: 30
+  batch_size: 100
+  page_size: 100
+
+scraping:
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+  request_timeout: 20
+  rate_limit_delay: 0.5
+  max_retries: 3
+  playwright_headless: true
+
+volume_safety:
+  min_relevant_for_enrichment: 10000
+  min_raw_target: 50000
+
+scoring_weights:
+  ai_relevance: 0.40
+  company_relevance: 0.30
+  freshness: 0.20
+  source_quality: 0.10
+
+target_count: 10000
+
+keywords:
+  ai:
+    - "ai"
+    - "artificial intelligence"
+    - "machine learning"
+    - "generative ai"
+    - "llm"
+    - "large language model"
+    - "neural network"
+    - "computer vision"
+    - "deep learning"
+    - "ai model"
+    - "ai startup"
+    - "ai company"
+    - "transformer"
+    - "gpt"
+    - "claude"
+    - "gemini"
+    - "llama"
+    - "mistral"
+    - "cohere"
+    - "deepmind"
+    - "openai"
+    - "anthropic"
+
+  company_signals:
+    - "launch"
+    - "launches"
+    - "announce"
+    - "announces"
+    - "announcement"
+    - "funding"
+    - "raises"
+    - "raised"
+    - "round"
+    - "series a"
+    - "series b"
+    - "series c"
+    - "seed"
+    - "acquisition"
+    - "acquires"
+    - "partnership"
+    - "partners"
+    - "collaboration"
+    - "revenue"
+    - "valuation"
+    - "ipo"
+    - "startup"
+    - "corporation"
+    - "inc"
+    - "corp"
+    - "ltd"
+    - "release"
+    - "releases"
+    - "unveil"
+    - "unveils"
+    - "investment"
+
+source_quality_scores:
+  TheresAnAIForThat: 80
+  TechCrunch_AI: 95
+  TechCrunch_Startups: 90
+  VentureBeat_AI: 90
+  VentureBeat_Enterprise: 88
+  MIT_Tech_Review_AI: 95
+  Wired_AI: 85
+  ArsTechnica_AI: 85
+  OpenAI_News: 100
+  Google_AI_Blog: 100
+  Google_DeepMind: 100
+  Microsoft_AI_Blog: 95
+  Microsoft_Research: 95
+  Meta_AI_Blog: 95
+  NVIDIA_Blog: 95
+  AWS_AI_Blog: 90
+  HuggingFace_Blog: 95
+  Anthropic_News: 100
+  Perplexity_Blog: 90
+  Mistral_AI_Blog: 90
+  Cohere_Blog: 90
+  Apple_Machine_Learning: 95
+  Google_Research_Blog: 95
+  DeepLearning_AI: 90
+  Stanford_HAI: 90
+  BAIR_Blog: 90
+  default: 75
+
+llm:
+  gemini_model: "gemini-2.5-flash"
+  groq_model: "llama-3.3-70b-versatile"
+  max_retries: 3
+  batch_size: 10

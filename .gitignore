@@ -1,0 +1,41 @@
+# Environment Variables & Secrets
+.env
+*.env
+!.env.example
+
+# Python Cache, Testing & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs & Temporary Files
+logs/
+*.log
+*.tmp
+*.bak
+
+# Environment Folders
+.venv/
+env/
+venv/
+ENV/
+
+# Large Datasets, Daily Artifacts & Archives
+data/daily/
+data/historical/
+data/backups/
+data/checkpoints/
+legacy/bulk_pipeline/data/
+*.zip
+*.tar.gz
+*.7z
+
+# IDE & System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
