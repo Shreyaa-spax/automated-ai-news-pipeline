@@ -1,0 +1,48 @@
+PostgreSQL migrations for AI-Intelligence-Pipeline
+
+Alembic reads DATABASE_URL from the process environment. Use a
+postgresql+psycopg URL. Keep credentials out of alembic.ini. Online migrations
+use the project engine and honor DB_ECHO. Offline SQL uses the PostgreSQL
+dialect and requires neither Psycopg nor a database connection. No ORM
+metadata is registered.
+
+On Windows hosts where Application Control blocks psycopg-binary, the
+documented pure-Python implementation can use the client DLLs from an
+existing approved PostgreSQL installation. For the local PostgreSQL 17
+installation, set these variables in the PowerShell session launching Python:
+
+    $env:PSYCOPG_IMPL = 'python'
+    $env:Path = 'C:\Program Files\PostgreSQL\17\bin;' + $env:Path
+
+From the repository root, inspect the revision directory without database access:
+
+    .\venv\Scripts\python.exe -m alembic history
+    .\venv\Scripts\python.exe -m alembic heads
+
+The versions directory is reserved for migration revisions.
+
+Application role provisioning
+
+Have the database administrator provision a migration owner and a separate
+non-owner application login before deployment. Use the migration owner for
+Alembic DDL and keep that role out of application connection settings.
+Grant the application login CONNECT on its database and USAGE on the target
+schema. Grant SELECT and the specific write operations each component needs
+on individual tables, and USAGE on required identity sequences. Review
+inherited grants and PUBLIC permissions along with direct grants.
+
+When human_annotations exists, grant its application writer SELECT and
+INSERT only. Revoke UPDATE, DELETE and TRUNCATE from any role it inherits
+that has those privileges on that table. Do not grant ownership, membership
+in the migration role, or schema CREATE to the application writer. Role
+provisioning is an administrative step outside Alembic revisions.
+
+The five core raw_record JSONB columns hold approved pipeline record
+envelopes. The future importer must exclude credentials, secrets and
+restricted content before passing an envelope to PostgreSQL, including
+credentials embedded in source URLs. No importer is part of these revisions.
+
+The provenance integration test requires POSTGRES_TEST_DATABASE_URL to point
+to a dedicated test database and POSTGRES_TEST_DATABASE_AUTHORIZED=1. It
+creates a temporary test schema inside a transaction that is rolled back.
+The application DATABASE_URL is never used as the integration test target.
