@@ -1,0 +1,14 @@
+{
+  "target_unique_articles": 2000,
+  "per_source_limit": 150,
+  "timeout_seconds": 12,
+  "lookback_days": 90,
+  "sources": [
+    {
+      "name": "MIT News Artificial Intelligence",
+      "url": "https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml",
+      "category": "ai",
+      "permitted": true
+    }
+  ]
+}
