@@ -1,41 +1,30 @@
-# Environment Variables & Secrets
+venv/
+.venv/
 .env
-*.env
-!.env.example
-
-# Python Cache, Testing & Bytecode
 __pycache__/
-*.py[cod]
-*$py.class
+*.pyc
 .pytest_cache/
 .coverage
 htmlcov/
+*.egg-info/
+backups/
+data/ml/models/
+*.joblib
+data/ml/reports/confusion_matrices/*.png
+.ipynb_checkpoints/
 
-# Logs & Temporary Files
-logs/
-*.log
-*.tmp
-*.bak
+data/ml/workspace/
+data/ml/runs/
+.env.*
+!.env.example
+*.sqlite-wal
+*.sqlite-shm
 
-# Environment Folders
-.venv/
-env/
-venv/
-ENV/
+/automated-ai-news-pipeline/
+/NewsLens-ML/
+/data/ml/
 
-# Large Datasets, Daily Artifacts & Archives
-data/daily/
-data/historical/
-data/backups/
-data/checkpoints/
-legacy/bulk_pipeline/data/
-*.zip
-*.tar.gz
-*.7z
+/data/daily/
 
-# IDE & System Files
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
+# Local data and derived outputs
+/data/

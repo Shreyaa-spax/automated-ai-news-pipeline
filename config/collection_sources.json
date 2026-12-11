@@ -1,0 +1,51 @@
+{
+  "news": [
+    {
+      "name": "TechCrunch AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "name": "MIT Technology Review AI",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
+    },
+    {
+      "name": "VentureBeat AI",
+      "url": "https://venturebeat.com/category/ai/feed/"
+    },
+    {
+      "name": "The Decoder",
+      "url": "https://the-decoder.com/feed/"
+    },
+    {
+      "name": "MarkTechPost",
+      "url": "https://www.marktechpost.com/feed/"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "Arbeitnow",
+      "url": "https://www.arbeitnow.com/api/job-board-api",
+      "type": "api_json"
+    },
+    {
+      "name": "Remotive",
+      "url": "https://remotive.com/api/remote-jobs?category=software-development",
+      "type": "api_json"
+    },
+    {
+      "name": "We Work Remotely",
+      "url": "https://weworkremotely.com/categories/remote-programming-jobs.rss",
+      "type": "rss"
+    },
+    {
+      "name": "Python.org Jobs",
+      "url": "https://www.python.org/jobs/feed/rss/",
+      "type": "rss"
+    },
+    {
+      "name": "Jobspresso",
+      "url": "https://jobspresso.co/feed/",
+      "type": "rss"
+    }
+  ]
+}
